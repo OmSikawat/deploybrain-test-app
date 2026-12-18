@@ -1,0 +1,27 @@
+name: Check 01
+
+on:
+  push:
+    paths: [ '.github/workflows/break-*.yml' ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup
+        uses: actions/checkout@v4
+      - name: Setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install pytest
+      - name: Test
+        run: |
+          cat > case_test.py <<'EOF'
+          from src.calc import total
+
+          def test_total():
+              assert total([1, 2, 3]) == 7
+          EOF
+          pytest case_test.py

@@ -1,0 +1,27 @@
+name: Check 11
+
+on:
+  push:
+    paths: [ '.github/workflows/break-*.yml' ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup
+        uses: actions/checkout@v4
+      - name: Setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install flake8
+      - name: Test
+        run: |
+          cat > messy.py <<'EOF'
+          import os
+          def  f( a ,b ):
+              x=1
+              return a+b
+          EOF
+          flake8 messy.py
